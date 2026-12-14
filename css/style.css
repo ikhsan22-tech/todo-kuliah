@@ -1,0 +1,486 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap');
+
+:root {
+  --surface: rgba(12, 20, 38, 0.78);
+  --field: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.13);
+  --ink: #f4f6fa;
+  --muted: #a6b3c8;
+  --done: #74839b;
+  --ring: rgba(244, 246, 250, 0.85);
+
+  --tinggi: #ff8a80;
+  --tinggi-soft: rgba(255, 138, 128, 0.15);
+  --sedang: #f0c05a;
+  --sedang-soft: rgba(240, 192, 90, 0.15);
+  --rendah: #6fd8a4;
+  --rendah-soft: rgba(111, 216, 164, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 16px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1d2b4f 0%, #24527a 55%, #2f8590 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Kartu utama ---------- */
+.todo-app {
+  max-width: 560px;
+  width: 100%;
+  margin: 56px auto;
+  padding: 34px 30px 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-family: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.counter-pill {
+  flex: none;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* ---------- Form ---------- */
+.todo-form {
+  margin-bottom: 24px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+#todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.15s ease;
+}
+
+#todo-input::placeholder {
+  color: var(--done);
+}
+
+#todo-input:focus {
+  outline: none;
+  border-color: var(--ring);
+}
+
+.btn-tambah {
+  padding: 11px 20px;
+  font: inherit;
+  font-weight: 600;
+  color: #0e1a30;
+  background: var(--ink);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-tambah:hover {
+  background: #ffffff;
+}
+
+.btn-tambah:active {
+  background: #d3dbe8;
+  transform: translateY(1px);
+}
+
+.form-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 16px;
+}
+.matkul-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.matkul-row label {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+#todo-matkul {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.15s ease;
+}
+
+#todo-matkul::placeholder {
+  color: var(--done);
+}
+
+#todo-matkul:focus {
+  outline: none;
+  border-color: var(--ring);
+}
+
+.priority-row,
+.deadline-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.priority-row {
+  flex-wrap: wrap;
+}
+
+.meta-title,
+.deadline-wrap label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.radio-option:hover {
+  background: var(--field);
+}
+
+.radio-option input {
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.radio-option:has(input:checked) {
+  background: var(--field);
+  border-color: var(--ring);
+}
+
+.deadline-wrap input[type="date"] {
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  color-scheme: dark;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.deadline-wrap input[type="date"]:focus {
+  outline: none;
+  border-color: var(--ring);
+}
+
+.form-error {
+  margin: 10px 0 0;
+  color: var(--tinggi);
+  font-size: 13px;
+}
+
+.form-error:empty {
+  margin: 0;
+}
+
+/* ---------- Toolbar filter ---------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 6px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+  background: var(--field);
+}
+
+.filter-btn.active {
+  color: #0e1a30;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-clear {
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.btn-clear:hover {
+  color: var(--tinggi);
+}
+
+/* ---------- Daftar tugas ---------- */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.todo-item {
+  --prio: var(--sedang);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4px 14px 14px;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--prio);
+}
+
+.todo-item.prio-tinggi { --prio: var(--tinggi); }
+.todo-item.prio-sedang { --prio: var(--sedang); }
+.todo-item.prio-rendah { --prio: var(--rendah); }
+
+.btn-selesai {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: #0e1a30;
+  background: transparent;
+  border: 1.5px solid var(--done);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-selesai:hover {
+  border-color: var(--ink);
+}
+
+.btn-selesai svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.btn-selesai[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-selesai[aria-pressed="true"] svg {
+  opacity: 1;
+}
+
+.todo-left {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.todo-title {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.prio-badge,
+.deadline-badge {
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 999px;
+}
+
+.badge-tinggi { color: var(--tinggi); background: var(--tinggi-soft); }
+.badge-sedang { color: var(--sedang); background: var(--sedang-soft); }
+.badge-rendah { color: var(--rendah); background: var(--rendah-soft); }
+
+.deadline-badge {
+  color: var(--muted);
+  background: var(--field);
+}
+
+.deadline-badge.overdue {
+  color: var(--tinggi);
+  background: var(--tinggi-soft);
+}
+
+.matkul-badge {
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.btn-hapus {
+  flex: none;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--tinggi-soft);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-hapus:hover {
+  color: var(--tinggi);
+  background: var(--tinggi-soft);
+}
+
+.btn-hapus:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Tugas selesai ---------- */
+.todo-item.selesai .todo-title {
+  color: var(--done);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.todo-item.selesai .meta-badges {
+  opacity: 0.55;
+}
+
+/* ---------- Kosong ---------- */
+.empty-state {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  border-bottom: none;
+}
+
+/* ---------- Fokus keyboard ---------- */
+button:focus-visible,
+.radio-option:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 480px) {
+  .todo-app {
+    margin: 24px auto;
+    padding: 26px 18px 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .app-header {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
